@@ -54,7 +54,7 @@ const openPreview = ({ currentTarget: photo }) => {
   preview.querySelector("p").textContent = photo.alt;
   preview.showModal();
 };
-for (const photo of document.querySelectorAll("img.project-photo, .gallery img, .fleet img")) {
+for (const photo of document.querySelectorAll(".gallery img, .fleet img")) {
   photo.classList.add("can-preview");
   photo.tabIndex = 0;
   photo.setAttribute("role", "button");
