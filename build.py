@@ -3,24 +3,26 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-LAYOUT = (ROOT / "src/layout.html").read_text()
 PAGES = ["home", "about", "services", "projects", "equipment", "contact"]
 TEXT = {
     "mn": {
         "company": "Б Софт ХХК", "homeLabel": "нүүр хуудас", "skip": "Үндсэн агуулга руу очих", "menu": "Цэс",
-        "navLabel": "Үндсэн цэс", "dockLabel": "Хуудсууд", "up": "Дээш буцах", "otherLang": "en", "otherName": "English",
+        "navLabel": "Үндсэн цэс", "dockLabel": "Хуудсууд", "up": "Дээш буцах", "close": "Хаах", "otherLang": "en", "otherName": "English",
         "links": ["Бидний тухай", "Үйлчилгээ", "Төслүүд", "Техник", "Холбоо барих"],
     },
     "en": {
         "company": "B Soft LLC", "homeLabel": "home", "skip": "Skip to content", "menu": "Menu",
-        "navLabel": "Main", "dockLabel": "Pages", "up": "Back to top", "otherLang": "mn", "otherName": "Монгол",
+        "navLabel": "Main", "dockLabel": "Pages", "up": "Back to top", "close": "Close", "otherLang": "mn", "otherName": "Монгол",
         "links": ["About us", "Services", "Projects", "Equipment", "Contact"],
     },
 }
 
 
-def build(lang, page):
-    source = (ROOT / f"src/{lang}/{page}.html").read_text()
+def source_path(lang, page):
+    return ROOT / f"src/{lang}/{page}.html"
+
+
+def render(lang, page, source):
     # The first line of every page is <!-- title | description -->; the title itself may contain " | ".
     meta, content = source.split("\n", 1)
     title, description = re.fullmatch(r"<!-- (.+) \| (.+) -->", meta).groups()
@@ -38,15 +40,22 @@ def build(lang, page):
         "scripts": "\n  ".join(f'<script src="{root}{name}" defer></script>' for name in scripts),
         "home": home, "root": root,
     }
-    html = LAYOUT
+    html = (ROOT / "src/layout.html").read_text()
     for name, value in values.items():
         html = html.replace("{{" + name + "}}", value)
+    # The company's name stays on one line.
+    html = html.replace("Эрдэнэт үйлдвэр", "Эрдэнэт&nbsp;үйлдвэр")
     assert "{{" not in html, f"unfilled placeholder in {lang}/{page}"
-    target = ROOT / lang / values["path"] / "index.html"
+    return html
+
+
+def build(lang, page):
+    target = ROOT / lang / ("" if page == "home" else page) / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(html)
+    target.write_text(render(lang, page, source_path(lang, page).read_text()))
 
 
-for lang in TEXT:
-    for page in PAGES:
-        build(lang, page)
+if __name__ == "__main__":
+    for lang in TEXT:
+        for page in PAGES:
+            build(lang, page)

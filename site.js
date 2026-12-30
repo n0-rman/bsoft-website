@@ -6,10 +6,10 @@ nav.addEventListener("click", (event) => {
   if (event.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover();
 });
 
-// Count up to the tender value written in the page. Screen readers get the plain value instead.
+// Count up to the length written in the page. Screen readers get the plain value instead.
 const figure = document.querySelector(".figure-value");
-if (figure && !calm) {
-  const target = Number(figure.textContent.replaceAll(",", ""));
+const target = Number(figure?.textContent.replaceAll(",", ""));
+if (target && !calm) {
   // Starting at the same digit count, in a typeface with equal-width figures, keeps the number still.
   const from = 10 ** (String(target).length - 1);
   const duration = 2200;
@@ -46,6 +46,26 @@ if (cards) {
   cards.addEventListener("scroll", updateArrows, { passive: true });
   new ResizeObserver(updateArrows).observe(cards);
 }
+
+// Photos open larger when chosen. A click anywhere, or Esc, closes them.
+const preview = document.querySelector(".preview");
+const openPreview = ({ currentTarget: photo }) => {
+  preview.querySelector("img").src = photo.currentSrc || photo.src;
+  preview.querySelector("p").textContent = photo.alt;
+  preview.showModal();
+};
+for (const photo of document.querySelectorAll("img.project-photo, .gallery img, .fleet img")) {
+  photo.classList.add("can-preview");
+  photo.tabIndex = 0;
+  photo.setAttribute("role", "button");
+  photo.addEventListener("click", openPreview);
+  photo.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    openPreview(event);
+  });
+}
+preview.addEventListener("click", () => preview.close());
 
 // Page bar: hidden while the top or bottom of the page is in view.
 const dock = document.querySelector(".dock");

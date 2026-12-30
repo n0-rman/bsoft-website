@@ -12,8 +12,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wdth,wght@75..100,400..900&amp;display=swap">
-  <!-- Roboto has no ₮, so that one character comes from Inter Tight. -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@900&amp;text=%E2%82%AE&amp;display=swap">
   <link rel="stylesheet" href="../../styles.css">
   <script src="../../site.js" defer></script>
 </head>
@@ -38,7 +36,7 @@
 
   <main id="main">
     <section class="page-head">
-      <img src="../../img/team.webp" width="955" height="485" alt="Хамгаалалтын хувцас, малгайтай Б Софт компанийн хамт олон">
+      <img src="../../img/team.webp" width="1800" height="911" alt="Хамгаалалтын хувцас, малгайтай Б Софт компанийн хамт олон">
       <h1>Бидний тухай</h1>
       <p class="lead">1998 онд байгуулагдсан. 2007 оноос инженерийн шугам сүлжээ, цахилгаан хангамж, иргэний барилгын чиглэлээр ажиллаж байна.</p>
     </section>
@@ -46,7 +44,7 @@
     <section class="about">
       <div class="about-text">
         <h2>Замнал</h2>
-        <p class="lead">Монгол Улсын Засгийн газар, Азийн хөгжлийн банк, Европын хөрөнгө оруулалтын банк, Мянганы сорилтын сан, ХААН Банк, МАК ХХК, Эрдэнэт үйлдвэртэй хамтран төсөл хэрэгжүүлж, хүлээлгэн өгсөн.</p>
+        <p class="lead">Монгол Улсын Засгийн газар, Азийн хөгжлийн банк, Европын хөрөнгө оруулалтын банк, Мянганы сорилтын сан, ХААН Банк, МАК ХХК, Эрдэнэт&nbsp;үйлдвэртэй хамтран төсөл хэрэгжүүлж, хүлээлгэн өгсөн.</p>
         <a class="button" href="../projects/">Төслүүдийг үзэх</a>
       </div>
       <ol class="milestones">
@@ -68,7 +66,7 @@
         </li>
         <li>
           <h3>2023–2025</h3>
-          <p>Эрдэнэт үйлдвэрийн технологийн паркийн 49.65 км шугам</p>
+          <p>Эрдэнэт&nbsp;үйлдвэрийн технологийн паркийн 49.65 км шугам</p>
         </li>
         <li>
           <h3>2026</h3>
@@ -83,10 +81,6 @@
         <p>Ажилчдадаа таатай, энгийн бөгөөд дэвшилтэт арга барилаар ажиллаж, хэрэглэгчийн хэрэгцээнд бүрэн нийцсэн үйлчилгээ үзүүлдэг хамт олон байх.</p>
       </div>
       <div>
-        <h2>Алсын хараа</h2>
-        <p>Дэд бүтэц, инженерийн шугам сүлжээний барилга угсралтын чиглэлээр улсын тэргүүлэх компаниудын нэг болох.</p>
-      </div>
-      <div>
         <h2>Үнэт зүйл</h2>
         <ul>
           <li>Аюулгүй ажиллагаа</li>
@@ -96,6 +90,23 @@
           <li>Эвсэг хамт олон</li>
         </ul>
       </div>
+    </section>
+
+    <section class="about" id="vision">
+      <div class="about-text">
+        <h2>Алсын хараа, төлөвлөж буй ажил</h2>
+        <p class="lead">Дэд бүтэц, инженерийн шугам сүлжээний барилга угсралтын чиглэлээр улсын тэргүүлэх компаниудын нэг болох.</p>
+      </div>
+      <ol class="milestones">
+        <li>
+          <h3>2027.01</h3>
+          <p>Цагаан Суварга уурхайн ус хангамжийн системийг улсын комисст хүлээлгэн өгөх</p>
+        </li>
+        <li>
+          <h3>2027.04</h3>
+          <p>Архангайн шинэ суурьшлын бүсийн дэд бүтцийг улсын комисст хүлээлгэн өгөх</p>
+        </li>
+      </ol>
     </section>
 
     <section class="panel licences">
@@ -139,5 +150,11 @@
       <a href="../contact/">Холбоо барих</a>
     <a class="dock-up" href="#main" aria-label="Дээш буцах"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13l6-6 6 6M6 18l6-6 6 6"/></svg></a>
   </nav>
+
+  <dialog class="preview">
+    <img alt="">
+    <p></p>
+    <button type="button" aria-label="Хаах"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
 </body>
 </html>
