@@ -11,7 +11,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cg fill='none' stroke='%232d0a86' stroke-width='8'%3E%3Cpath d='M13 26C25 12 42 10 54 16S76 28 87 30M13 46C25 32 42 30 54 36S76 48 87 50M8 74C26 56 42 54 54 60S78 74 92 76'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wdth,wght@75..100,400..900&amp;display=swap">
+  <!-- Roboto has no ₮, so that one character comes from Inter Tight. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@900&amp;text=%E2%82%AE&amp;display=swap">
   <link rel="stylesheet" href="../styles.css">
   <script src="../provinces.js" defer></script>
   <script src="../site.js" defer></script>
@@ -34,41 +36,43 @@
       <a href="#contact">Contact</a>
     </nav>
     <a class="language" href="../mn/" lang="mn" hreflang="mn">Монгол</a>
-    <button class="menu" type="button" popovertarget="nav">Menu</button>
+    <button class="menu" type="button" popovertarget="nav" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="hero-photo">
-        <img src="https://images.unsplash.com/photo-1612438137269-70c848e102e1?auto=format&amp;fit=crop&amp;q=75&amp;w=1600" srcset="https://images.unsplash.com/photo-1612438137269-70c848e102e1?auto=format&amp;fit=crop&amp;q=75&amp;w=800 800w, https://images.unsplash.com/photo-1612438137269-70c848e102e1?auto=format&amp;fit=crop&amp;q=75&amp;w=1600 1600w, https://images.unsplash.com/photo-1612438137269-70c848e102e1?auto=format&amp;fit=crop&amp;q=75&amp;w=2400 2400w" sizes="100vw" alt="Two welders joining sections of a large steel pipeline in an open trench" fetchpriority="high">
-      </div>
-      <div class="hero-band">
-        <svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1612438137269-70c848e102e1?auto=format&amp;fit=crop&amp;q=75&amp;w=1600" srcset="https://images.unsplash.com/photo-1612438137269-70c848e102e1?auto=format&amp;fit=crop&amp;q=75&amp;w=800 800w, https://images.unsplash.com/photo-1612438137269-70c848e102e1?auto=format&amp;fit=crop&amp;q=75&amp;w=1600 1600w, https://images.unsplash.com/photo-1612438137269-70c848e102e1?auto=format&amp;fit=crop&amp;q=75&amp;w=2400 2400w" sizes="100vw" alt="Two welders joining sections of a large steel pipeline in an open trench" fetchpriority="high">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
           <path fill="none" stroke="currentColor" stroke-width="7" d="M0 130C230 50 490 10 750 50S1210 140 1440 154M0 156C230 76 490 36 750 76S1210 166 1440 180M0 182C230 102 490 62 750 102S1210 192 1440 206M0 208C230 128 490 88 750 128S1210 218 1440 232M0 234C230 154 490 114 750 154S1210 244 1440 258M0 260C230 180 490 140 750 180S1210 270 1440 284M0 286C230 206 490 166 750 206S1210 296 1440 310M0 312C230 232 490 192 750 232S1210 322 1440 336M0 338C230 258 490 218 750 258S1210 348 1440 362"/>
         </svg>
+      <div class="hero-text">
         <h1>
-          <span class="figure"><span class="figure-value">3,000,000,000</span> ₮</span>
+          <span class="figure"><span class="figure-value">3,000,000,000</span> <span class="figure-unit">₮</span></span>
           The Erdenet plant pipeline tender, won and completed by B Soft
         </h1>
-        <div class="hero-text">
-          <p>One of the largest piping tenders in Mongolia, and the longest pipeline we have built so far.</p>
-          <p class="actions">
-            <a class="button" href="#contact">Work with us</a>
-            <a href="#projects">See our projects</a>
-          </p>
-        </div>
+        <p>One of the largest piping tenders in Mongolia, and the longest pipeline we have built so far.</p>
+        <p class="actions">
+          <a class="button" href="#contact">Work with us</a>
+          <a class="button is-quiet" href="#projects">See our projects</a>
+        </p>
       </div>
+      <ul class="quick">
+          <li><a href="#heating"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 1.5 2C11 9 10 6 12 3Z"/></svg></span>Heating</a></li>
+          <li><a href="#water"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.5 4.2 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2-5.8 5.5-10Z"/></svg></span>Water and sewerage</a></li>
+          <li><a href="#insulating"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.5"/></svg></span>Insulation</a></li>
+          <li><a href="#wastewater"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6-3 9 0M3 13c3-3 6 3 9 0s6-3 9 0M3 18c3-3 6 3 9 0s6-3 9 0"/></svg></span>Wastewater</a></li>
+          <li><a href="#power"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 13.5h5L10.5 21 18 10.5h-5L13 3Z"/></svg></span>Power supply</a></li>
+      </ul>
     </section>
 
-    <section class="section" id="about">
-      <div class="about">
+    <section class="about" id="about">
+      <div class="about-text">
         <h2>About us</h2>
-        <div>
-          <p class="lead">B Soft LLC is an engineering and construction company in Ulaanbaatar. Since 2007 we have built the external networks a town depends on: heat, clean water, sewerage and power.</p>
-          <p>Our work covers the whole line, from the boiler house or treatment plant to the pipe in the trench and the insulation around it. We work for ministries, provincial and city governments, and industry.</p>
-        </div>
+        <p class="lead">B Soft LLC is an engineering and construction company in Ulaanbaatar. Since 2007 we have built the external networks a town depends on: heat, clean water, sewerage and power.</p>
+        <p>Our work covers the whole line, from the boiler house or treatment plant to the pipe in the trench and the insulation around it. We work for ministries, provincial and city governments, and industry.</p>
+        <a class="button" href="#contact">Get in touch</a>
       </div>
-      <ol class="timeline">
+      <ol class="milestones">
         <li>
           <h3>2007</h3>
           <p>Started work in external water, heat and power supply</p>
@@ -92,42 +96,54 @@
       </ol>
     </section>
 
-    <section class="section services" id="services">
-      <div class="services-photo">
-        <img src="https://images.unsplash.com/photo-1593583810872-ddee4d6bd55a?auto=format&amp;fit=crop&amp;q=75&amp;w=1600" srcset="https://images.unsplash.com/photo-1593583810872-ddee4d6bd55a?auto=format&amp;fit=crop&amp;q=75&amp;w=800 800w, https://images.unsplash.com/photo-1593583810872-ddee4d6bd55a?auto=format&amp;fit=crop&amp;q=75&amp;w=1600 1600w, https://images.unsplash.com/photo-1593583810872-ddee4d6bd55a?auto=format&amp;fit=crop&amp;q=75&amp;w=2400 2400w" sizes="(max-width: 56rem) 100vw, 42vw" alt="Welder in protective clothing working on top of a wide steel pipe" loading="lazy">
-      </div>
-      <div>
-        <h2>What we build</h2>
-        <ul>
-          <li>
+    <section class="panel services" id="services">
+      <h2>What we build</h2>
+      <ul class="cards">
+        <li class="card" id="heating">
+          <img src="https://images.unsplash.com/photo-1593583810872-ddee4d6bd55a?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680" srcset="https://images.unsplash.com/photo-1593583810872-ddee4d6bd55a?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680 500w, https://images.unsplash.com/photo-1593583810872-ddee4d6bd55a?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=1360 1000w" sizes="(max-width: 40rem) 80vw, 22rem" alt="Welder working on top of a wide steel pipe" loading="lazy">
+          <div>
             <h3>Heating networks</h3>
             <p>Boiler plants and the mains that carry their heat. In 2024 we handed over a 12.6 MW heat source in Bayankhongor.</p>
-          </li>
-          <li>
+          </div>
+        </li>
+        <li class="card" id="water">
+          <img src="https://images.unsplash.com/photo-1693907986952-3cd372e4c9d8?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680" srcset="https://images.unsplash.com/photo-1693907986952-3cd372e4c9d8?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680 500w, https://images.unsplash.com/photo-1693907986952-3cd372e4c9d8?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=1360 1000w" sizes="(max-width: 40rem) 80vw, 22rem" alt="Blue water valve and pipe installed in a trench" loading="lazy">
+          <div>
             <h3>Water and sewerage</h3>
             <p>Clean water supply, domestic hot water and sewer mains, including ductile iron pipe.</p>
-          </li>
-          <li>
+          </div>
+        </li>
+        <li class="card" id="insulating">
+          <img src="https://images.unsplash.com/photo-1714901423336-1884cd3fb50f?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680" srcset="https://images.unsplash.com/photo-1714901423336-1884cd3fb50f?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680 500w, https://images.unsplash.com/photo-1714901423336-1884cd3fb50f?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=1360 1000w" sizes="(max-width: 40rem) 80vw, 22rem" alt="Large insulated pipelines running side by side through a forest" loading="lazy">
+          <div>
             <h3>Pipe insulation</h3>
             <p>Thermal insulation that holds heat in the line and keeps water moving through the winter.</p>
-          </li>
-          <li>
+          </div>
+        </li>
+        <li class="card" id="wastewater">
+          <img src="https://images.unsplash.com/photo-1565364507085-325347bae748?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680" srcset="https://images.unsplash.com/photo-1565364507085-325347bae748?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680 500w, https://images.unsplash.com/photo-1565364507085-325347bae748?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=1360 1000w" sizes="(max-width: 40rem) 80vw, 22rem" alt="Excavator digging a trench beside newly laid pipes" loading="lazy">
+          <div>
             <h3>Wastewater treatment</h3>
             <p>Treatment plants for soum centres, built together with the networks that feed them.</p>
-          </li>
-          <li>
+          </div>
+        </li>
+        <li class="card" id="power">
+          <img src="https://images.unsplash.com/photo-1595856619767-ab739fa7daae?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680" srcset="https://images.unsplash.com/photo-1595856619767-ab739fa7daae?auto=format&amp;fit=crop&amp;q=75&amp;w=500&amp;h=680 500w, https://images.unsplash.com/photo-1595856619767-ab739fa7daae?auto=format&amp;fit=crop&amp;q=75&amp;w=1000&amp;h=1360 1000w" sizes="(max-width: 40rem) 80vw, 22rem" alt="Electrician in a red helmet working at height" loading="lazy">
+          <div>
             <h3>Power supply</h3>
             <p>External electrical lines and networks up to 35 kV.</p>
-          </li>
-        </ul>
+          </div>
+        </li>
+      </ul>
+      <div class="arrows">
+        <button type="button" data-step="-1" aria-label="Previous"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-step="1" aria-label="Next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </section>
 
-    <section class="section insulation" id="insulation">
-      <div class="insulation-intro">
-        <h2>Heat that leaves the plant should reach the building</h2>
-        <p>Frozen ground draws heat from every metre of pipe. Insulated pipe keeps that heat in the water, using three layers that each do one job.</p>
-      </div>
+    <section class="panel insulation" id="insulation">
+      <h2>Heat that leaves the plant should reach the building</h2>
+      <p>Frozen ground draws heat from every metre of pipe. Insulated pipe keeps that heat in the water, using three layers that each do one job.</p>
       <div class="pipe" aria-hidden="true">
         <div class="layer steel"></div>
         <div class="layer foam"></div>
@@ -149,7 +165,7 @@
       </dl>
     </section>
 
-    <section class="section projects" id="projects">
+    <section class="panel projects" id="projects">
       <h2>Where we work</h2>
       <div class="projects-layout">
         <div class="map" hidden>
@@ -216,10 +232,8 @@
     </section>
 
     <section class="contact" id="contact">
-      <div class="contact-photo">
-        <img src="https://images.unsplash.com/photo-1742205025290-f8d83fe1bb58?auto=format&amp;fit=crop&amp;q=75&amp;w=1600" srcset="https://images.unsplash.com/photo-1742205025290-f8d83fe1bb58?auto=format&amp;fit=crop&amp;q=75&amp;w=800 800w, https://images.unsplash.com/photo-1742205025290-f8d83fe1bb58?auto=format&amp;fit=crop&amp;q=75&amp;w=1600 1600w, https://images.unsplash.com/photo-1742205025290-f8d83fe1bb58?auto=format&amp;fit=crop&amp;q=75&amp;w=2400 2400w" sizes="100vw" alt="Snow-covered Altai Mountains above a wide brown steppe, with an eagle hunter on horseback" loading="lazy">
-      </div>
-      <div class="contact-panel">
+      <img src="https://images.unsplash.com/photo-1742205025290-f8d83fe1bb58?auto=format&amp;fit=crop&amp;q=75&amp;w=1600" srcset="https://images.unsplash.com/photo-1742205025290-f8d83fe1bb58?auto=format&amp;fit=crop&amp;q=75&amp;w=800 800w, https://images.unsplash.com/photo-1742205025290-f8d83fe1bb58?auto=format&amp;fit=crop&amp;q=75&amp;w=1600 1600w, https://images.unsplash.com/photo-1742205025290-f8d83fe1bb58?auto=format&amp;fit=crop&amp;q=75&amp;w=2400 2400w" sizes="100vw" alt="Snow-covered Altai Mountains above a wide brown steppe, with an eagle hunter on horseback" loading="lazy">
+      <div class="contact-card">
         <h2>Planning a network? Talk to our engineers.</h2>
         <dl>
           <dt>Phone</dt>
@@ -234,8 +248,24 @@
   </main>
 
   <footer class="footer">
+    <a class="logo" href="#main" aria-label="B Soft LLC, home">
+      <svg viewBox="0 0 100 84" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="2.6" d="M34 18.0C38.5 11.0 43.5 8.0 48.6 11.0S57.5 19.0 62 21.0M22 24.2C30.6 17.2 40.4 14.2 50.1 17.2S67.4 25.2 76 27.2M15 30.4C26.0 23.4 38.5 20.4 50.9 23.4S73.0 31.4 84 33.4M13 36.6C24.8 29.6 38.2 26.6 51.5 29.6S75.2 37.6 87 39.6M13 42.8C24.8 35.8 38.2 32.8 51.5 35.8S75.2 43.8 87 45.8M13 49.0C24.8 42.0 38.2 39.0 51.5 42.0S75.2 50.0 87 52.0M13 55.2C24.8 48.2 38.2 45.2 51.5 48.2S75.2 56.2 87 58.2M13 61.4C24.8 54.4 38.2 51.4 51.5 54.4S75.2 62.4 87 64.4M13 67.6C24.8 60.6 38.2 57.6 51.5 60.6S75.2 68.6 87 70.6"/>
+        <path fill="currentColor" d="M6 79C24 62 40 60 54 66C68 72 80 75 95 77L95 82C76 82 62 77 52 73.5C38 69 24 71 6 79Z"/>
+      </svg>
+      B Soft LLC
+    </a>
     <p>© 2026 B Soft LLC</p>
     <a href="https://www.facebook.com/p/B-Soft-LLC-100057478508472/">B Soft on Facebook</a>
   </footer>
+
+  <nav class="dock" aria-label="Sections">
+    <a href="#about">About us</a>
+    <a href="#services">Services</a>
+    <a href="#insulation">Insulation</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a class="dock-up" href="#main" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13l6-6 6 6M6 18l6-6 6 6"/></svg></a>
+  </nav>
 </body>
 </html>

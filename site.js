@@ -6,30 +6,62 @@ nav.addEventListener("click", (event) => {
   if (event.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover();
 });
 
-// Count up to the tender value written in the page. The typeface has no tabular figures, so each digit
-// gets a fixed-width cell. Screen readers get the plain value instead.
+// Count up to the tender value written in the page. Screen readers get the plain value instead.
 const figure = document.querySelector(".figure-value");
 if (!calm) {
   const target = Number(figure.textContent.replaceAll(",", ""));
+  // Starting at the same digit count, in a typeface with equal-width figures, keeps the number still.
   const from = 10 ** (String(target).length - 1);
   const duration = 2200;
   figure.setAttribute("aria-hidden", "true");
   figure.insertAdjacentHTML("beforebegin", `<span class="visually-hidden">${figure.textContent}</span>`);
-  figure.innerHTML = figure.textContent.replace(/\d/g, '<span class="digit">$&</span>');
-  const cells = figure.querySelectorAll(".digit");
   let start;
   const step = (now) => {
     start ??= now;
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - (1 - progress) ** 4;
-    const digits = String(Math.round(from + (target - from) * eased));
-    cells.forEach((cell, index) => { cell.textContent = digits[index]; });
+    figure.textContent = Math.round(from + (target - from) * eased).toLocaleString("en-US");
     if (progress < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
   // Browsers pause frames in background tabs, so make sure the true figure always lands.
   setTimeout(() => { start = -Infinity; step(0); }, duration + 500);
 }
+
+// Service cards: the arrows move one card at a time.
+const cards = document.querySelector(".cards");
+const arrows = document.querySelectorAll(".arrows button");
+const updateArrows = () => {
+  const end = cards.scrollWidth - cards.clientWidth;
+  arrows[0].disabled = cards.scrollLeft < 2;
+  arrows[1].disabled = cards.scrollLeft > end - 2;
+};
+for (const arrow of arrows) {
+  arrow.addEventListener("click", () => {
+    const [first, second] = cards.children;
+    cards.scrollBy({ left: arrow.dataset.step * (second.offsetLeft - first.offsetLeft), behavior: calm ? "auto" : "smooth" });
+  });
+}
+cards.addEventListener("scroll", updateArrows, { passive: true });
+new ResizeObserver(updateArrows).observe(cards);
+
+// Section bar: hidden over the hero and footer, and highlights the section in the middle of the screen.
+const dock = document.querySelector(".dock");
+const covered = new Set();
+const dockObserver = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) covered[isIntersecting ? "add" : "delete"](target);
+  dock.classList.toggle("is-away", covered.size > 0);
+}, { rootMargin: "-40% 0px 0px" });
+dockObserver.observe(document.querySelector(".hero"));
+dockObserver.observe(document.querySelector(".footer"));
+const sections = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    const link = dock.querySelector(`[href="#${target.id}"]`);
+    if (isIntersecting) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+}, { rootMargin: "-50% 0px -50%" });
+for (const section of document.querySelectorAll("main > section[id]")) sections.observe(section);
 
 // Province map. Projects live in the page; provinces.js holds the names and outlines.
 const map = document.querySelector(".map");
