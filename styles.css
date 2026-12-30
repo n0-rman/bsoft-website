@@ -14,23 +14,25 @@
   --surface: var(--paper);
   --heading: var(--indigo);
   --chip: var(--teal-soft);
+  --shade: oklch(0.25 0.035 284 / 0.14);
 
-  --radius: 1.25rem;
-  --radius-small: 0.875rem;
+  --radius: 0.75rem;
+  --radius-small: 0.5rem;
 
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 2.5rem;
 
   /* The page grid. Every section uses these, so edges and gaps line up from page to page. */
-  --edge: clamp(0.625rem, 2vw, 1.75rem); /* page border to panels */
+  --edge: clamp(0.625rem, 2.5vw, 2.25rem); /* page border to panels */
+  --stack: clamp(0.625rem, 1.7vw, 1.5rem); /* panel to panel */
   --inset: clamp(1.25rem, 5vw, 4.5rem);  /* panel border to content, on all sides */
-  --gap: clamp(3.5rem, 7vw, 6rem);       /* section to section */
+  --gap: clamp(3.5rem, 7vw, 6rem);       /* around sections without a panel */
   --split: clamp(1.5rem, 3.5vw, 3rem);   /* between the two columns of a section, and heading to content */
   --gutter: 1.5rem;                      /* card to card, and card border to content */
 
-  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  --text-title: clamp(1.875rem, 1.35rem + 2.1vw, 3.25rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-title: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
 }
 
 /* Phones that force a dark mode recolour only part of a page, so the site brings its own. */
@@ -43,6 +45,7 @@
     --ink: oklch(0.94 0.012 284);
     --muted: oklch(0.76 0.025 284);
     --line: oklch(0.38 0.06 284);
+    --shade: oklch(0.9 0.04 284 / 0.1);
   }
 }
 
@@ -55,7 +58,7 @@ body {
   max-width: 100rem;
   margin-inline: auto;
   padding: var(--edge);
-  font: 400 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
+  font: 400 1rem/1.55 "IBM Plex Sans", system-ui, sans-serif;
   color: var(--ink);
   background: var(--page);
 }
@@ -67,7 +70,7 @@ ul, ol { padding: 0; list-style: none; }
 
 h1, h2, h3, h4, .logo, .layers dt { font-weight: 700; line-height: 1.15; text-wrap: balance; }
 h2 { font-size: var(--text-title); }
-h3 { font-size: 1.375rem; }
+h3 { font-size: 1.25rem; }
 p { max-width: 62ch; text-wrap: pretty; }
 
 .lead { font-size: var(--text-lead); line-height: 1.5; }
@@ -89,20 +92,23 @@ p { max-width: 62ch; text-wrap: pretty; }
 
 .button {
   display: inline-block;
-  padding: 0.75rem 1.375rem;
+  padding: 0.6875rem 1.25rem;
   background: var(--teal);
   color: var(--indigo-deep);
   font-weight: 700;
   text-decoration: none;
   transition: background-color 0.2s ease-out, color 0.2s ease-out;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius);
 }
 .button:hover { background: var(--indigo-soft); color: var(--paper); }
 .button.is-quiet { background: oklch(0.995 0.002 284 / 0.16); color: var(--paper); }
 .button.is-quiet:hover, .hero .button:hover { background: var(--paper); color: var(--indigo); }
 
 /* Panels hold every dark or framed section */
-.panel, .contact { margin-top: var(--gap); overflow: clip; border-radius: var(--radius); }
+.panel, .contact { margin-top: var(--stack); overflow: clip; border-radius: var(--radius); }
+:is(.about, .fleet, .carousel) + * { margin-top: var(--gap); }
+/* Pale panels are sunk into the page by a soft inner shadow, not outlined. */
+.clients, .insulation, .licences, .record, .project { background: var(--surface); box-shadow: inset 0 0 0.75rem var(--shade); }
 .panel { padding: var(--inset); }
 .panel > h2 { text-align: center; }
 .panel > h2 + * { margin-top: var(--split); }
@@ -132,13 +138,14 @@ p { max-width: 62ch; text-wrap: pretty; }
   gap: 0.25rem;
   width: auto;
   height: auto;
-  margin-left: auto;
+  margin-inline: auto;
   padding: 0;
   border: 0;
   color: inherit;
   background: none;
 }
 .nav a, .dock a {
+  font-size: 0.9375rem;
   padding: 0.625rem 1rem;
   font-weight: 700;
   text-decoration: none;
@@ -160,36 +167,40 @@ p { max-width: 62ch; text-wrap: pretty; }
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease-out, color 0.2s ease-out;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius);
 }
 .language:hover, .menu:hover { background: var(--teal); color: var(--indigo-deep); }
 .menu { display: none; flex: none; padding: 0; width: 2.75rem; }
 
-/* Hero and page headings: words sit on solid colour, the photo is shown whole beside them. */
+/* Hero: one large photo, the words on its quiet side and a glass panel of shortcuts on the other. */
 .hero, .page-head {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
-  margin-top: var(--edge);
+  margin-top: var(--stack);
   background: var(--indigo);
   color: var(--paper);
   overflow: clip;
   isolation: isolate;
   border-radius: var(--radius);
 }
-.hero { grid-template: 1fr auto / minmax(0, 4fr) minmax(0, 3fr); min-height: max(38rem, calc(100svh - 4.25rem - 3 * var(--edge))); }
-/* Taken out of the flow so the text sets the height, not the photo. */
-:is(.hero, .page-head) > img { grid-column: 2; grid-row: 1; height: 0; min-height: 100%; }
-.hero > img { object-position: 62% 50%; }
-.hero > svg { position: absolute; inset: auto 0 0; z-index: -1; width: 100%; height: 62%; color: var(--teal); opacity: 0.13; }
-.hero-text { grid-column: 1; grid-row: 1; align-self: center; padding: var(--split) var(--gutter) var(--split) var(--inset); }
+.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+  align-items: center;
+  gap: var(--split);
+  min-height: clamp(36rem, calc(100svh - 7.5rem), 48rem);
+  padding: var(--split) var(--inset);
+}
+/* Set a little wide, so both welders stay clear of the glass panel. */
+.hero > img { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 118%; max-width: none; object-position: 50% 45%; }
+/* A neutral shade under the words only; the photo keeps its own colours. */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, oklch(0.16 0.008 284 / 0.88) 15%, oklch(0.16 0.008 284 / 0.66) 55%, transparent 88%); }
 .hero-text > * + * { margin-top: var(--space-2); }
 .hero-text > .actions { margin-top: var(--gutter); }
 .hero h1 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.375rem); }
 .figure {
   display: block;
   margin-bottom: 0.12em;
-  font-size: min(10.4vw, 10.5rem);
+  font-size: min(9vw, 8.5rem);
   line-height: 1;
   letter-spacing: 0.02em;
   /* 700 is the heaviest weight IBM Plex Sans has; the outline thickens it a little further. */
@@ -202,21 +213,22 @@ p { max-width: 62ch; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .quick {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--space-1);
-  grid-column: 1 / -1;
-  margin: var(--gutter) var(--inset);
+  grid-template-columns: 1fr 1fr;
   padding: var(--space-2);
-  background: var(--surface);
+  border: 0.75rem solid oklch(0.995 0.002 284 / 0.16);
+  border-radius: calc(var(--radius) * 2);
+  background: color-mix(in oklch, var(--surface) 90%, transparent) padding-box;
   color: var(--ink);
-  border-radius: var(--radius);
+  backdrop-filter: blur(1.5rem);
 }
+.quick li:last-child { grid-column: 1 / -1; }
 .quick a {
   display: grid;
   justify-items: center;
   gap: 0.5rem;
   height: 100%;
-  padding: 0.75rem 0.5rem;
+  padding: 1rem 0.5rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
@@ -246,10 +258,22 @@ p { max-width: 62ch; text-wrap: pretty; }
 }
 .about-text { position: sticky; top: var(--space-3); align-self: start; }
 .about h2 { color: var(--heading); }
-.about figure { margin-top: var(--split); }
+.about figure { max-width: 30rem; margin-top: var(--split); }
 .about figure img { height: auto; border-radius: var(--radius); }
 .about figcaption { margin-top: var(--space-1); font-size: 0.9375rem; color: var(--muted); }
-.milestones { display: grid; align-content: start; grid-template-columns: 1fr 1fr; gap: var(--gutter); padding-top: var(--space-3); }
+.milestones { position: relative; isolation: isolate; display: grid; align-content: start; grid-template-columns: 1fr 1fr; gap: var(--gutter); padding-top: var(--space-3); }
+.about .milestones::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  margin: auto;
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  border: 4.5rem solid color-mix(in oklch, var(--chip) 45%, transparent);
+  border-radius: 50%;
+  background: var(--chip) padding-box;
+}
 .milestones li {
   padding: var(--gutter);
   border: 1px solid var(--line);
@@ -261,64 +285,103 @@ p { max-width: 62ch; text-wrap: pretty; }
 .milestones p { margin-top: var(--space-1); color: var(--muted); line-height: 1.45; }
 
 /* Photo cards: a carousel, or a grid on larger screens */
-.carousel { padding-inline: 0; background: var(--indigo); color: var(--paper); }
+/* The cards hang over the lower edge of their panel, and the arrows sit below it on the page. */
+.carousel { --overhang: 3.5rem; position: relative; padding: var(--inset) 0 0; color: var(--paper); overflow: visible; isolation: isolate; }
+.carousel::before { content: ""; position: absolute; inset: 0 0 var(--overhang); z-index: -1; border-radius: var(--radius); background: var(--indigo); }
 .cards {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: min(80%, 20rem);
-  gap: var(--gutter);
+  gap: var(--space-2);
   padding-inline: var(--inset);
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--inset);
   scrollbar-width: none;
 }
-.card { position: relative; scroll-snap-align: start; scroll-margin-block: 6rem; }
-.card > img { height: auto; aspect-ratio: 4 / 3; border-radius: var(--radius); }
-.card > :last-child { display: block; padding-top: var(--gutter); }
-.card > a:hover h3 { border-color: var(--teal); color: var(--teal); }
-.card > a { text-decoration: none; }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  scroll-snap-align: start;
+  scroll-margin-block: 6rem;
+}
+.card > img { height: auto; aspect-ratio: 3 / 2; }
+.card > :last-child { padding: var(--space-2) 1.25rem 1.25rem; }
+.card > a:last-child { padding-right: 3rem; text-decoration: none; }
+.card > a::before {
+  content: "";
+  position: absolute;
+  right: 1.375rem;
+  bottom: 1.625rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--muted);
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+  transition: translate 0.2s ease-out;
+}
+.card > a:hover::before { translate: 0.25rem 0; }
 /* Makes the whole card clickable. */
 .card > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
 .card > a:focus-visible { outline: none; }
 .card > a:focus-visible::after { outline: 3px solid var(--teal); outline-offset: -6px; }
-.card h3 { transition: color 0.2s ease-out, border-color 0.2s ease-out; padding-bottom: var(--space-2); border-bottom: 1px solid oklch(0.995 0.002 284 / 0.35); }
-.card p { margin-top: var(--space-2); font-size: 1rem; line-height: 1.45; }
-.arrows { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--gutter); padding-inline: var(--inset); }
+.card h3 { font-size: 1.125rem; color: var(--heading); }
+.card p { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
+.arrows { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--gutter); color: var(--heading); }
 .arrows button {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1.5px solid currentColor;
   color: inherit;
   background: none;
   cursor: pointer;
   transition: background-color 0.2s ease-out, color 0.2s ease-out, opacity 0.2s ease-out;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius);
 }
 .arrows button:hover { background: var(--teal); color: var(--indigo-deep); }
 .arrows button:disabled { opacity: 0.35; background: none; color: inherit; cursor: default; }
 
 @media (min-width: 40.01rem) {
-  .is-grid .cards { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); grid-auto-columns: auto; row-gap: var(--split); overflow: visible; }
-  .is-grid .arrows { display: none; }
+  .carousel .cards { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  .carousel .arrows { display: none; }
+  .is-bento .card:first-child { grid-area: span 2 / span 2; }
+  .is-bento .card:first-child > img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  .is-bento .card:first-child h3 { font-size: 1.5rem; }
+}
+
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+  .quick { grid-template-columns: repeat(5, 1fr); }
+  .quick li:last-child { grid-column: auto; }
+  .carousel .cards { grid-template-columns: 1fr 1fr; }
+  .is-bento .card:first-child { grid-area: auto / 1 / auto / -1; }
+  .is-bento .card:first-child > img { flex: none; aspect-ratio: 2; }
 }
 
 /* Client logos keep the white background they were supplied on */
-.clients { border: 1px solid var(--line); background: white; }
+@media (prefers-color-scheme: light) {
+  .clients { background: white; }
+}
 .clients h2 { color: var(--heading); }
 .clients ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--split) var(--gutter); }
 .clients li { display: grid; justify-items: center; align-content: start; gap: var(--space-2); text-align: center; line-height: 1.3; color: var(--muted); }
 .clients img { height: 5rem; object-fit: contain; }
 
 /* Inner page heading */
-.page-head { grid-template-rows: 1fr auto; min-height: clamp(20rem, 52vh, 30rem); }
+.page-head { grid-template: 1fr auto / minmax(0, 7fr) minmax(0, 6fr); min-height: 28rem; }
 .page-head > :not(img) { grid-column: 1; padding-inline: var(--inset) var(--split); }
 .page-head > h1 { align-self: end; padding-top: var(--inset); }
 .page-head > p { padding-bottom: var(--inset); }
-.page-head > img { grid-row: 1 / -1; margin: 0; }
-.page-head h1 { font-size: clamp(2.375rem, 1.6rem + 3.3vw, 4.75rem); line-height: 1; }
+/* Without a height of its own, so the text sets the height, not the photo. */
+.page-head > img { grid-column: 2; grid-row: 1 / -1; height: 0; min-height: 100%; margin: 0; }
+.page-head h1 { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 4rem); line-height: 1; }
 
 /* Mission, vision, values */
 .purpose { display: grid; grid-template-columns: 1fr 1fr; gap: var(--split) var(--gutter); background: var(--indigo); color: var(--paper); }
@@ -326,13 +389,11 @@ p { max-width: 62ch; text-wrap: pretty; }
 .purpose li { padding-block: 0.625rem; border-top: 1px solid var(--indigo-soft); font-weight: 700; }
 .purpose li:first-child { padding-top: 0; border: 0; }
 
-.licences { border: 1px solid var(--line); background: var(--surface); }
 .licences h2 { color: var(--heading); }
 .licences .layers dt::before { content: none; }
 .licences .valid { margin-top: var(--space-1); font-weight: 700; color: var(--ink); }
 
 /* Insulation */
-.insulation { border: 1px solid var(--line); background: var(--surface); }
 .insulation h2 { max-width: 24ch; margin-inline: auto; color: var(--heading); }
 .insulation > h2 + p { margin: var(--space-2) auto 0; text-align: center; }
 .pipe { position: relative; height: clamp(8rem, 17vw, 15rem); margin-block: var(--split); }
@@ -447,11 +508,10 @@ p { max-width: 62ch; text-wrap: pretty; }
 .place > ul { display: grid; gap: var(--space-1); margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--line); line-height: 1.4; }
 .place li span { color: var(--muted); }
 
-/* Each project: its text, one block of photos, then the figures. A line marks where the next one starts. */
-.project { display: grid; grid-template: auto 1fr / 1fr 1fr; gap: var(--gutter) var(--split); margin: var(--gap) var(--inset) 0; }
-.project + .project { padding-top: var(--gap); border-top: 4px solid var(--heading); }
+/* Each project: its text, one block of photos, then the figures. Each has a panel of its own, so it is clear where one ends. */
+.project { display: grid; grid-template: auto 1fr / 1fr 1fr; gap: var(--gutter) var(--split); margin-top: var(--stack); padding: var(--inset); border-radius: var(--radius); }
 /* Small enough for the longest company name to stay on one line in the narrow column. */
-.project h2 { font-size: max(1.75rem, min(var(--text-title), 3.4vw)); color: var(--heading); }
+.project h2 { font-size: max(1.625rem, min(var(--text-title), 3vw)); color: var(--heading); }
 .project .where { font-weight: 700; color: var(--muted); }
 .project dl div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-2); padding-block: var(--space-1); border-top: 1px solid var(--line); }
 .project dt { color: var(--muted); }
@@ -468,7 +528,6 @@ p { max-width: 62ch; text-wrap: pretty; }
 .gallery li:first-child:nth-last-child(4), .gallery li:first-child:nth-last-child(4) ~ li { grid-column: span 6; aspect-ratio: 4 / 3; }
 .gallery img:focus-visible { outline-offset: -3px; }
 
-.record { border: 1px solid var(--line); background: var(--surface); }
 .record h2 { color: var(--heading); }
 .record ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--split); }
 .record li { display: grid; align-content: start; grid-template-columns: 4rem 1fr; padding-block: var(--space-2); border-top: 1px solid var(--line); }
@@ -498,7 +557,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .fleet p { margin-top: var(--space-1); color: var(--muted); line-height: 1.45; }
 
 /* Contact */
-.contact { position: relative; display: grid; align-items: center; min-height: 38rem; padding: var(--inset); isolation: isolate; }
+.contact { position: relative; display: grid; align-items: center; min-height: 28rem; padding: var(--inset); isolation: isolate; }
 .contact > img { position: absolute; inset: 0; z-index: -1; object-position: 85% 100%; }
 .contact-card { width: min(34rem, 56%); padding: var(--split); background: var(--surface); border-radius: var(--radius); }
 .contact.is-page { min-height: max(38rem, calc(100svh - 14rem)); margin-top: var(--edge); }
@@ -515,7 +574,7 @@ p { max-width: 62ch; text-wrap: pretty; }
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--split);
-  margin-top: var(--gap);
+  margin-top: var(--stack);
   padding: var(--split) var(--inset);
   background: var(--indigo-deep);
   color: var(--paper);
@@ -540,16 +599,16 @@ p { max-width: 62ch; text-wrap: pretty; }
   border-radius: var(--radius);
 }
 .dock.is-away { opacity: 0; visibility: hidden; translate: -50% 1.5rem; }
-.nav a[aria-current] { background: var(--indigo-soft); }
-.dock a[aria-current] { background: var(--teal); color: var(--indigo-deep); }
+:is(.nav, .dock) a[aria-current] { background: var(--indigo-soft); }
 .dock .dock-up { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: 0.5rem; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; }
 
 /* Motion: everything below is decoration, so the page is complete without it. */
 @media (prefers-reduced-motion: no-preference) {
   /* Cross-fades between pages in browsers that support it. */
   @view-transition { navigation: auto; }
-  .hero > svg { animation: lay-pipe 2.6s cubic-bezier(0.33, 1, 0.68, 1) both; }
-  :is(.hero, .page-head) > img { animation: uncover 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-text { animation: rise 0.8s ease-out both; }
+  .quick { animation: scale-in 0.7s ease-out both; }
+  .page-head > img { animation: uncover 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
   .quick li { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(0.2s + var(--n, 0) * 0.08s) both; }
   .quick li:nth-child(2) { --n: 1; }
   .quick li:nth-child(3) { --n: 2; }
@@ -572,14 +631,14 @@ p { max-width: 62ch; text-wrap: pretty; }
   }
 }
 @keyframes uncover { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-@keyframes lay-pipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.94); } }
 @keyframes rise { from { opacity: 0; transform: translateY(2rem); } }
 @keyframes drift { from { transform: scale(1.1) translateY(-4%); } to { transform: scale(1.1) translateY(4%); } }
 @keyframes slide-out { from { transform: translateX(var(--from)); } }
 @keyframes pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(3); opacity: 0; } }
 
 @media (max-width: 72rem) {
-  .nav a { padding-inline: 0.625rem; font-size: 0.9375rem; }
+  .nav a { padding-inline: 0.625rem; }
 }
 
 @media (max-width: 60rem) {
@@ -602,11 +661,15 @@ p { max-width: 62ch; text-wrap: pretty; }
   }
   .nav a { padding: 0.875rem 1rem; font-size: 1.125rem; }
   .dock { display: none; }
-  .hero, .page-head { grid-template: auto / 1fr; min-height: 0; }
-  :is(.hero, .page-head) > :is(img, .hero-text, h1, p) { grid-area: auto; }
+  .page-head { grid-template: auto / 1fr; min-height: 0; }
+  .page-head > :is(img, h1, p) { grid-area: auto; }
+  /* The photo sits above the words, untouched. */
+  .hero { grid-template-columns: 1fr; gap: var(--split); min-height: 0; padding-top: 0; padding-bottom: var(--inset); }
+  .hero > img { position: static; width: calc(100% + 2 * var(--inset)); max-width: none; margin-inline: calc(-1 * var(--inset)); }
+  .hero::before { content: none; }
+  .quick { background-color: var(--surface); }
   :is(.hero, .page-head) > img { height: clamp(14rem, 44vw, 24rem); min-height: 0; }
-  .hero-text { padding: var(--split) var(--inset) 0; }
-  .figure { font-size: min(17.5vw, 10.5rem); }
+  .figure { font-size: min(17.5vw, 9rem); }
   .page-head > h1 { padding-top: var(--split); }
   .page-head > p { padding-bottom: var(--split); }
   .about { grid-template-columns: 1fr; }
@@ -632,9 +695,11 @@ p { max-width: 62ch; text-wrap: pretty; }
   .logo { gap: 0.5rem; font-size: 1.1875rem; }
   .logo svg { width: 2.25rem; height: 2rem; }
   .panel { padding-block: var(--space-3); }
+  .carousel { --overhang: calc(3.5rem + 2.75rem + var(--gutter)); padding-bottom: 0; }
   .quick { grid-template-columns: repeat(6, 1fr); padding: 0.5rem; }
   .quick li { grid-column: span 2; }
   .quick li:nth-child(n + 4) { grid-column: span 3; }
+  .about .milestones::before { content: none; }
   .quick a { font-size: 0.875rem; }
   .badge { width: 3rem; height: 3rem; }
   .milestones { grid-template-columns: 1fr; padding-top: 0; }
@@ -642,7 +707,6 @@ p { max-width: 62ch; text-wrap: pretty; }
   .fleet ul { grid-template-columns: 1fr; }
   .clients img { height: 3.5rem; }
   .clients li { font-size: 0.9375rem; }
-  .project + .project { padding-top: var(--split); }
   .project dl div { grid-template-columns: 7rem 1fr; }
   .layers { grid-template-columns: 1fr; }
   /* Too many names for a small map, so phones show only the chosen one. */
@@ -668,7 +732,6 @@ p { max-width: 62ch; text-wrap: pretty; }
 
 /* Logos were supplied on white, so they keep a white tile. */
 @media (prefers-color-scheme: dark) {
-  .clients { background: var(--surface); }
   .layers dt::before { outline: 1px solid var(--muted); }
   .clients img { padding: var(--space-1); border-radius: var(--radius-small); background: white; }
 }
