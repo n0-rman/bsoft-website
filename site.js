@@ -97,7 +97,7 @@ if (map) {
   const labels = draw("g", {}, svg);
 
   Object.entries(PROVINCES).forEach(([id, province], index) => {
-    const { x, y, d, left } = province;
+    const { x, y, d, left, callout } = province;
     const name = province[document.documentElement.lang];
     const status = places.get(id)?.dataset.status ?? "none";
     const shape = draw("path", {
@@ -112,6 +112,13 @@ if (map) {
     draw("title", {}, shape).textContent = name;
 
     const label = draw("g", { "data-id": id, class: `label is-${status}`, "aria-hidden": true, transform: `translate(${x} ${y})` }, labels);
+    if (callout) {
+      const [start, width, lineX] = callout;
+      const group = draw("g", { class: "callout", transform: `translate(${-x} ${-y})` }, label);
+      draw("path", { d: `M${lineX} -45L${x} ${y}` }, group);
+      draw("rect", { x: start, y: -190, width, height: 145, rx: 36 }, group);
+      draw("text", { x: start + width / 2, y: -117, dy: "0.35em", "text-anchor": "middle" }, group).textContent = name;
+    }
     draw("circle", { class: "hit", r: 26 }, label);
     if (status === "now") draw("circle", { class: "pulse", r: 9 }, label);
     draw("circle", { class: "dot", r: 9 }, label);
@@ -139,6 +146,13 @@ if (map) {
     event.preventDefault();
     choose(event);
   });
+
+  // Phones get room above the map for the buttons of the smallest provinces.
+  const phone = matchMedia("(max-width: 40rem)");
+  const wideView = svg.getAttribute("viewBox");
+  const fitView = () => svg.setAttribute("viewBox", phone.matches ? "-6 -194 1012 698" : wideView);
+  phone.addEventListener("change", fitView);
+  fitView();
 
   map.hidden = false;
   show("orkhon");
