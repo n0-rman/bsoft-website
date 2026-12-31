@@ -3,7 +3,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Close the phone menu after a link is chosen.
 const nav = document.querySelector("#nav");
 nav.addEventListener("click", (event) => {
-  if (event.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover();
+  if (event.target.closest("a")) nav.hidePopover?.();
 });
 
 // Light or dark colours: the visitor's choice is remembered. Until they choose, the page follows their device.
@@ -67,7 +67,7 @@ if (cards) {
 // Photos open larger when chosen. A click anywhere, or Esc, closes them.
 const preview = document.querySelector(".preview");
 const openPreview = ({ currentTarget: photo }) => {
-  preview.querySelector("img").src = photo.currentSrc || photo.src;
+  preview.querySelector("img").src = photo.src;
   preview.querySelector("p").textContent = photo.alt;
   preview.showModal();
 };

@@ -698,6 +698,12 @@ p { max-width: 62ch; text-wrap: pretty; }
     border-radius: var(--radius);
   }
   .nav a { padding: 0.875rem 1rem; font-size: 1.125rem; }
+  /* Browsers without popovers (iPhones before iOS 17) cannot open the menu, so its links stay in view. */
+  @supports not selector(:popover-open) {
+    .header { position: static; flex-wrap: wrap; }
+    .menu { display: none; }
+    .nav { display: flex; flex-wrap: wrap; order: 1; width: 100%; }
+  }
   .dock { display: none; }
   /* The photo sits above the words, untouched. */
   :is(.hero, .page-head) { min-height: 0; padding-top: 0; }
