@@ -6,12 +6,12 @@ ROOT = Path(__file__).parent
 PAGES = ["home", "about", "services", "projects", "equipment", "contact"]
 TEXT = {
     "mn": {
-        "company": "Б Софт ХХК", "homeLabel": "нүүр хуудас", "skip": "Үндсэн агуулга руу очих", "menu": "Цэс",
+        "company": "Б Софт ХХК", "homeLabel": "нүүр хуудас", "skip": "Үндсэн агуулга руу очих", "menu": "Цэс", "darkMode": "Харанхуй горим",
         "navLabel": "Үндсэн цэс", "dockLabel": "Хуудсууд", "up": "Дээш буцах", "close": "Хаах", "otherLang": "en", "otherName": "English",
         "links": ["Бидний тухай", "Үйлчилгээ", "Төслүүд", "Техник", "Холбоо барих"],
     },
     "en": {
-        "company": "B Soft LLC", "homeLabel": "home", "skip": "Skip to content", "menu": "Menu",
+        "company": "B Soft LLC", "homeLabel": "home", "skip": "Skip to content", "menu": "Menu", "darkMode": "Dark mode",
         "navLabel": "Main", "dockLabel": "Pages", "up": "Back to top", "close": "Close", "otherLang": "mn", "otherName": "Монгол",
         "links": ["About us", "Services", "Projects", "Equipment", "Contact"],
     },

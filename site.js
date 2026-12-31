@@ -6,6 +6,23 @@ nav.addEventListener("click", (event) => {
   if (event.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover();
 });
 
+// Light or dark colours: the visitor's choice is remembered. Until they choose, the page follows their device.
+const themeButton = document.querySelector(".theme");
+const isDark = () => document.documentElement.dataset.theme === "dark";
+const updateThemeButton = () => themeButton.setAttribute("aria-pressed", isDark());
+const refreshTheme = () => { applyTheme(); updateThemeButton(); };
+themeButton.addEventListener("click", () => {
+  const theme = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  updateThemeButton();
+  // Some private windows block saving; the button still works for the page.
+  try { localStorage.setItem("theme", theme); } catch {}
+});
+systemDark.addEventListener("change", refreshTheme);
+// Pages reached with the back button may have been left in the other mode.
+addEventListener("pageshow", (event) => { if (event.persisted) refreshTheme(); });
+updateThemeButton();
+
 // Count up to the length written in the page. Screen readers get the plain value instead.
 const figure = document.querySelector(".figure-value");
 const target = Number(figure?.textContent.replaceAll(",", ""));
